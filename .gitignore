@@ -14,8 +14,12 @@ logs
 web/dist
 web/node_modules
 .env
+.env_hnfy
 one-api
 new-api
+newMetAPI-linux-amd64
+newMetAPI.exe
+
 /__debug_bin*
 .DS_Store
 tiktoken_cache
@@ -44,3 +48,5 @@ relaykit/relayconvert/chat_responses_live_local_test.go
 service/openaicompat/chat_responses_live_local_test.go
 go.work
 go.work.sum
+0Scripts/
+0Configs/
