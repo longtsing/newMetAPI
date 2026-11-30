@@ -1,11 +1,11 @@
-FROM oven/bun:1.4.4@sha256:1d22548f177f4ff38e0c15baa3c2c46c6c2060ba2d1bc573bb4720b407548f1d AS builder
+FROM node:22-alpine AS builder
 
-WORKDIR /build/web
-COPY web/package.json web/bun.lock ./
-RUN bun install --frozen-lockfile
-COPY ./web ./
+WORKDIR /build/webnew
+COPY webnew/package.json webnew/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY ./webnew ./
 COPY ./VERSION /build/VERSION
-RUN DISABLE_ESLINT_PLUGIN='true' VITE_REACT_APP_VERSION=$(cat /build/VERSION) bun run build
+RUN VITE_APP_VERSION=$(cat /build/VERSION) npm run build
 
 FROM golang:1.26.10-alpine@sha256:9ce231b28998b32e116927c61aa5c406183061d4f3f2d61b292c88e7f6bdf7ca AS builder2
 ENV GO111MODULE=on CGO_ENABLED=0 GOWORK=off
@@ -27,7 +27,7 @@ ADD pluginkit/go.mod ./pluginkit/go.mod
 RUN go mod download
 
 COPY . .
-COPY --from=builder /build/web/dist ./web/dist
+COPY --from=builder /build/webnew/dist ./webnew/dist
 RUN go build -pgo="$(go list -m -f '{{.Dir}}' github.com/MoeForge/moejs)/default.pgo" -ldflags "-s -w -X 'github.com/QuantumNous/new-api/common.Version=$(cat VERSION)'" -o new-api
 
 FROM debian:bookworm-slim@sha256:f06537653ac770703bc45b4b113475bd402f451e85223f0f2837acbf89ab020a

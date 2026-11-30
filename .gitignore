@@ -12,7 +12,11 @@ build
 *.db-wal
 logs
 web/dist
+web/dist-verify
 web/node_modules
+webnew/node_modules/
+webnew/dist/
+webnew/dist-verify/
 .env
 .env_hnfy
 one-api
@@ -50,3 +54,7 @@ go.work
 go.work.sum
 0Scripts/
 0Configs/
+0Docs/
+
+# 前端日志页的共享组件（否则会被上面的 `logs` 规则忽略）
+!web/src/components/logs/

@@ -41,8 +41,8 @@ jobs:
 
       - name: Create frontend embed placeholder
         run: |
-          mkdir -p web/dist
-          touch web/dist/index.html
+          mkdir -p webnew/dist
+          touch webnew/dist/index.html
 
       - name: Vet root module
         run: go vet ./...

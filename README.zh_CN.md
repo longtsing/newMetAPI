@@ -250,7 +250,7 @@ docker compose logs -f new-api
 
 ## 开发与扩展
 
-后端使用 Go 和 Gin；控制台使用 React 19、TypeScript、Rsbuild、TanStack 与 Tailwind CSS 4。前端依赖和脚本使用 Bun；Go 语言基线见 [go.mod](./go.mod)，容器构建工具链见 [Dockerfile](./Dockerfile)。
+后端使用 Go 和 Gin；控制台使用 Vue 3、TypeScript、Vite 与 Tailwind CSS 4。前端依赖和脚本使用 npm（见 `web/package.json`）；Go 语言基线见 [go.mod](./go.mod)，容器构建工具链见 [Dockerfile](./Dockerfile)。
 
 后端会嵌入 `web/dist`，首次启动前先构建前端：
 

@@ -250,7 +250,7 @@ Pin an image version from [Releases](https://github.com/QuantumNous/new-api/rele
 
 ## Development and extensions
 
-The backend uses Go and Gin. The web console uses React 19, TypeScript, Rsbuild, TanStack, and Tailwind CSS 4. Use Bun for frontend dependencies and scripts; see [go.mod](./go.mod) for the Go language baseline and [Dockerfile](./Dockerfile) for the container build toolchain.
+The backend uses Go and Gin. The web console uses Vue 3, TypeScript, Vite and Tailwind CSS 4. Use npm for frontend dependencies and scripts (see `web/package.json`); see [go.mod](./go.mod) for the Go language baseline and [Dockerfile](./Dockerfile) for the container build toolchain.
 
 Build the frontend before starting the backend, which embeds `web/dist`:
 

@@ -7,6 +7,6 @@ Makefile
 docs
 .eslintcache
 .gocache
-/web/node_modules
-/web/dist
+/webnew/node_modules
+/webnew/dist
 !THIRD-PARTY-LICENSES.md
