@@ -1,0 +1,28 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gLeft" x1="32" y1="4" x2="32" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2BD7F2"/>
+      <stop offset="1" stop-color="#7C5CE6"/>
+    </linearGradient>
+    <linearGradient id="gRight" x1="32" y1="4" x2="32" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F78FBE"/>
+      <stop offset="1" stop-color="#8A63E8"/>
+    </linearGradient>
+    <linearGradient id="gM" x1="22" y1="26" x2="42" y2="41" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B7BEF"/>
+      <stop offset="1" stop-color="#8A63E8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 左弧：青蓝 -> 紫 -->
+  <path d="M 43.5 12.1 A 23 23 0 1 0 20.5 51.9"
+        stroke="url(#gLeft)" stroke-width="9" stroke-linecap="round"/>
+  <!-- 右弧：粉 -> 紫 -->
+  <path d="M 20.5 12.1 A 23 23 0 1 1 43.5 51.9"
+        stroke="url(#gRight)" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- 中心 M（Met / newMetAPI） -->
+  <path d="M 22 41 L 22 26 L 32 36 L 42 26 L 42 41"
+        stroke="url(#gM)" stroke-width="4.5" stroke-linejoin="round"
+        stroke-linecap="round" fill="none"/>
+</svg>

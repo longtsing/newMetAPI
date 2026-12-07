@@ -1,5 +1,5 @@
 /*
-Copyright (C) 2023-2026 QuantumNous
+Copyright (C) 2023-2026 newMetTech
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as
@@ -14,7 +14,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-For commercial licensing, please contact support@quantumnous.com
+For commercial licensing, please contact support@newMetTech.com
 */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, waitFor } from '@testing-library/react'
@@ -147,13 +147,13 @@ describe('email delivery settings', () => {
     await user.type(from, 'mail@example.com')
     await user.type(
       screen.getByRole('textbox', { name: 'Sender name' }),
-      'New API'
+      'newMetAPI'
     )
     await user.type(screen.getByLabelText('Resend API key'), 'test-key')
     await user.click(screen.getByRole('button', { name: 'Save Changes' }))
     await waitFor(() => expect(request).toHaveBeenCalledTimes(3))
     expect(request.mock.calls.map((call) => call[1])).toEqual([
-      { key: 'ResendFrom', value: '"New API" <mail@example.com>' },
+      { key: 'ResendFrom', value: '"newMetAPI" <mail@example.com>' },
       { key: 'ResendApiKey', value: 'test-key' },
       { key: 'EmailProvider', value: 'resend' },
     ])
@@ -185,7 +185,7 @@ describe('email delivery settings', () => {
     await user.type(from, 'notify@another.example')
     await user.type(
       screen.getByRole('textbox', { name: 'Sender name' }),
-      'New API 通知'
+      'newMetAPI 通知'
     )
     await user.click(screen.getByRole('radio', { name: 'SMTP' }))
     expect(
@@ -196,7 +196,7 @@ describe('email delivery settings', () => {
       screen.getByRole('textbox', { name: 'Sender email address' })
     ).toHaveValue('notify@another.example')
     expect(screen.getByRole('textbox', { name: 'Sender name' })).toHaveValue(
-      'New API 通知'
+      'newMetAPI 通知'
     )
   })
 
@@ -259,13 +259,13 @@ describe('email delivery settings', () => {
       .mockResolvedValue({ data: { success: true } })
     const user = renderEmail({
       EmailProvider: 'resend',
-      ResendFrom: 'New API <notify@example.com>',
+      ResendFrom: 'newMetAPI <notify@example.com>',
     })
     expect(
       screen.getByRole('textbox', { name: 'Sender email address' })
     ).toHaveValue('notify@example.com')
     expect(screen.getByRole('textbox', { name: 'Sender name' })).toHaveValue(
-      'New API'
+      'newMetAPI'
     )
     await user.click(screen.getByRole('button', { name: 'Save Changes' }))
     expect(request).not.toHaveBeenCalled()
@@ -277,17 +277,17 @@ describe('email delivery settings', () => {
       .mockResolvedValue({ data: { success: true } })
     const user = renderEmail({
       EmailProvider: 'resend',
-      ResendFrom: '"New API, \\"Mail\\"" <notify@example.com>',
+      ResendFrom: '"newMetAPI, \\"Mail\\"" <notify@example.com>',
     })
     const name = screen.getByRole('textbox', { name: 'Sender name' })
-    expect(name).toHaveValue('New API, "Mail"')
+    expect(name).toHaveValue('newMetAPI, "Mail"')
     await user.clear(name)
-    await user.type(name, 'New API, "Support"')
+    await user.type(name, 'newMetAPI, "Support"')
     await user.click(screen.getByRole('button', { name: 'Save Changes' }))
     await waitFor(() =>
       expect(request).toHaveBeenLastCalledWith('/api/option/', {
         key: 'ResendFrom',
-        value: '"New API, \\"Support\\"" <notify@example.com>',
+        value: '"newMetAPI, \\"Support\\"" <notify@example.com>',
       })
     )
     await user.clear(name)
@@ -300,7 +300,7 @@ describe('email delivery settings', () => {
     )
   })
 
-  it.each(['notify', 'New API <notify@example.com>'])(
+  it.each(['notify', 'newMetAPI <notify@example.com>'])(
     'rejects %s instead of a complete standalone sender email',
     async (address) => {
       const request = vi
@@ -332,7 +332,7 @@ describe('email delivery settings', () => {
     const parsed = createEmailSchema((key) => key).safeParse({
       ...defaults,
       EmailProvider: 'resend',
-      ResendSenderName: 'New API\r\nBcc: other@example.com',
+      ResendSenderName: 'newMetAPI\r\nBcc: other@example.com',
     })
     expect(parsed.success).toBe(false)
     if (!parsed.success) {
