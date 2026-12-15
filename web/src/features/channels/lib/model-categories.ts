@@ -16,7 +16,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@newMetTech.com
 */
-
 import { resolveModelProvider } from '@/lib/model-provider'
 
 export function getModelCategory(modelName: string): string {
